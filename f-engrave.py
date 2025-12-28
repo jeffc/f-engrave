@@ -8849,8 +8849,11 @@ class Application(Frame):
         Ybut=int(vcarve_settings.winfo_height())-30
         Xbut=int(vcarve_settings.winfo_width()/2)
 
+        self.VCARVE_Save = Button(vcarve_settings,text="Save G-Code", command=self.menu_File_Save_G_Code_File)
+        self.VCARVE_Save.place(x=Xbut-130, y=Ybut, width=130, height=30, anchor="c")
+
         self.VCARVE_Recalculate = Button(vcarve_settings,text="Calculate V-Carve", command=self.VCARVE_Recalculate_Click)
-        self.VCARVE_Recalculate.place(x=Xbut, y=Ybut, width=130, height=30, anchor="e")
+        self.VCARVE_Recalculate.place(x=Xbut, y=Ybut, width=130, height=30, anchor="c")
 
 
         if self.cut_type.get() == "v-carve":
@@ -8859,7 +8862,7 @@ class Application(Frame):
             self.VCARVE_Recalculate.configure(state="disabled", command=None)
 
         self.VCARVE_Close = Button(vcarve_settings,text="Close")
-        self.VCARVE_Close.place(x=Xbut, y=Ybut, width=130, height=30, anchor="w")
+        self.VCARVE_Close.place(x=Xbut+130, y=Ybut, width=130, height=30, anchor="c")
         self.VCARVE_Close.bind("<ButtonRelease-1>", self.Close_Current_Window_Click)
 
 ####################################
